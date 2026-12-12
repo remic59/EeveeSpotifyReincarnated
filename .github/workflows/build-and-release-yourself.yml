@@ -70,6 +70,7 @@ jobs:
         run: |
           brew unlink openssl@1.1 2>/dev/null || true
           brew install make dpkg ldid wget
+          brew link --overwrite openssl@3 2>/dev/null || true
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           python3 -m pip install --upgrade --break-system-packages \
               git+https://github.com/asdfzxcvbn/pyzule-rw.git
